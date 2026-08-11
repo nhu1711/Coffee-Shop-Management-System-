@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{D62DD640-CF8F-4811-ADE4-E1BF6DCCD1FD}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CoffeeShopManagement</RootNamespace>
+    <AssemblyName>CoffeeShopManagement</AssemblyName>
+    <TargetFrameworkVersion>v4.7.2</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BS\Auth\BSLogin.cs" />
+    <Compile Include="BS\Order\BSOrder.cs" />
+    <Compile Include="BS\Payment\BSPayment.cs" />
+    <Compile Include="DB\DBCashier.cs" />
+    <Compile Include="DB\DBLogin.cs" />
+    <Compile Include="DB\DBmain.cs" />
+    <Compile Include="DB\DBPayment.cs" />
+    <Compile Include="Models\DTO\Order\AddOnSelection.cs" />
+    <Compile Include="Models\DTO\Order\CartItem.cs" />
+    <Compile Include="Models\DTO\Order\OrderEvent.cs" />
+    <Compile Include="Models\DTO\Order\ProductViewModel.cs" />
+    <Compile Include="Models\DTO\Auth\UserLoginInfo.cs" />
+    <Compile Include="Models\DTO\Payment\OrderItemViewModel.cs" />
+    <Compile Include="Models\DTO\Payment\PaymentResultViewModel.cs" />
+    <Compile Include="Models\DTO\Payment\PromotionViewModel.cs" />
+    <Compile Include="Models\Enums\OrderEventType.cs" />
+    <Compile Include="Patterns\Decorator\BaseBeverage.cs" />
+    <Compile Include="Patterns\Decorator\BeverageDecorator.cs" />
+    <Compile Include="Patterns\Decorator\BobaDecorator.cs" />
+    <Compile Include="Patterns\Decorator\CheeseFoamDecorator.cs" />
+    <Compile Include="Patterns\Decorator\ExtraShotDecorator.cs" />
+    <Compile Include="Patterns\Decorator\IBeverage.cs" />
+    <Compile Include="Patterns\Decorator\LargeSizeDecorator.cs" />
+    <Compile Include="Patterns\Observer\BartenderObserver.cs" />
+    <Compile Include="Patterns\Observer\CashierObserver.cs" />
+    <Compile Include="Patterns\Observer\IOrderObserver.cs" />
+    <Compile Include="Patterns\Observer\IOrderSubject.cs" />
+    <Compile Include="Patterns\Observer\OrderService.cs" />
+    <Compile Include="Patterns\Singleton\CurrentUserSession.cs" />
+    <Compile Include="Patterns\Singleton\SystemConfigManager.cs" />
+    <Compile Include="Patterns\Strategy\BankTransferPaymentStrategy.cs" />
+    <Compile Include="Patterns\Strategy\CashPaymentStrategy.cs" />
+    <Compile Include="Patterns\Strategy\DiscountStrategy.cs" />
+    <Compile Include="Patterns\Strategy\EWalletPaymentStrategy.cs" />
+    <Compile Include="Patterns\Strategy\FixedAmountDiscountStrategy.cs" />
+    <Compile Include="Patterns\Strategy\NoDiscountStrategy.cs" />
+    <Compile Include="Patterns\Strategy\PaymentStrategy.cs" />
+    <Compile Include="Patterns\Strategy\PercentageDiscountStrategy.cs" />
+    <Compile Include="Presentation\Auth\frmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Auth\frmLogin.Designer.cs">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Bartender\frmBartender.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Bartender\frmBartender.Designer.cs">
+      <DependentUpon>frmBartender.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Bartender\frmBartenderOrders.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Bartender\frmBartenderOrders.Designer.cs">
+      <DependentUpon>frmBartenderOrders.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashier.Designer.cs">
+      <DependentUpon>frmCashier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashier_DetailProduct.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashier_DetailProduct.Designer.cs">
+      <DependentUpon>frmCashier_DetailProduct.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashier_Product.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashier_Product.Designer.cs">
+      <DependentUpon>frmCashier_Product.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashierMain.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Cashier\frmCashierMain.Designer.cs">
+      <DependentUpon>frmCashierMain.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Manager\frmManager.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Manager\frmManager.Designer.cs">
+      <DependentUpon>frmManager.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Payment\frmInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Payment\frmInvoice.Designer.cs">
+      <DependentUpon>frmInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\Payment\frmPayment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\Payment\frmPayment.Designer.cs">
+      <DependentUpon>frmPayment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Presentation\WarehouseStaff\frmWarehouseStaff.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Presentation\WarehouseStaff\frmWarehouseStaff.Designer.cs">
+      <DependentUpon>frmWarehouseStaff.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Utils\HashHelper.cs" />
+    <EmbeddedResource Include="Presentation\Auth\frmLogin.resx">
+      <DependentUpon>frmLogin.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Bartender\frmBartender.resx">
+      <DependentUpon>frmBartender.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Bartender\frmBartenderOrders.resx">
+      <DependentUpon>frmBartenderOrders.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Cashier\frmCashier.resx">
+      <DependentUpon>frmCashier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Cashier\frmCashier_DetailProduct.resx">
+      <DependentUpon>frmCashier_DetailProduct.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Cashier\frmCashier_Product.resx">
+      <DependentUpon>frmCashier_Product.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Cashier\frmCashierMain.resx">
+      <DependentUpon>frmCashierMain.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Manager\frmManager.resx">
+      <DependentUpon>frmManager.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Payment\frmInvoice.resx">
+      <DependentUpon>frmInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\Payment\frmPayment.resx">
+      <DependentUpon>frmPayment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Presentation\WarehouseStaff\frmWarehouseStaff.resx">
+      <DependentUpon>frmWarehouseStaff.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
