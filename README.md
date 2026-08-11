@@ -83,4 +83,3 @@ The main implemented workflow includes:
 
 Thank you for reviewing our final project.
 
-## Project Drive Link: https://drive.google.com/drive/u/1/folders/1Mw3INNI6xuOZbgXP1nWhGFYRozLkvG2H
